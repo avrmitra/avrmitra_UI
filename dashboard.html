@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - InternHub</title>
+  
+  <!-- Bootstrap 5 -->  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- NAVBAR -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-logo">
+        <div class="navbar-logo-icon">🎓</div>
+        InternHub
+      </a>
+      
+      <ul class="navbar-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="internships.html">Internships</a></li>
+        <li><a href="verify.html">Verify</a></li>
+      </ul>
+      
+      <div class="navbar-actions">
+        <a href="internships.html" class="btn btn-secondary btn-sm">Browse Internships</a>
+        <a href="login.html" class="btn btn-outline btn-sm" onclick="alert('Logged out!'); return false;">Logout</a>
+      </div>
+      
+      <button class="navbar-toggler">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- DASHBOARD LAYOUT -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  
+  <div class="dashboard-wrapper">
+    
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
+      <nav>
+        <ul class="sidebar-nav">
+          <li><a href="dashboard.html" class="active"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+          <li><a href="#"><i class="fas fa-briefcase"></i> My Internships</a></li>
+          <li><a href="certificate.html"><i class="fas fa-certificate"></i> Certificates</a></li>
+          <li><a href="#"><i class="fas fa-user"></i> Profile</a></li>
+          <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+          <li><a href="login.html" style="color: var(--danger);"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-content">
+      
+      <!-- Page Header -->
+      <div style="margin-bottom: 3rem;">
+        <h1 data-aos="fade-up">Welcome Back, Shreya! 👋</h1>
+        <p class="text-muted" data-aos="fade-up" data-aos-delay="100">
+          Here's your internship progress and career dashboard
+        </p>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        
+        <!-- Stat 1 -->
+        <div class="stat-card" data-aos="fade-up">
+          <div class="stat-icon">📝</div>
+          <div class="stat-value">5</div>
+          <div class="stat-label">Applications Sent</div>
+        </div>
+
+        <!-- Stat 2 -->
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-value">2</div>
+          <div class="stat-label">Internships Active</div>
+        </div>
+
+        <!-- Stat 3 -->
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value">1</div>
+          <div class="stat-label">Completed</div>
+        </div>
+
+        <!-- Stat 4 -->
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-value">1</div>
+          <div class="stat-label">Certificates Earned</div>
+        </div>
+
+      </div>
+
+      <!-- Current Internships Section -->
+      <section style="margin-top: 4rem;" data-aos="fade-up">
+        <h2 style="margin-bottom: 2rem;">Currently Active Internships</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+          
+          <!-- Active Internship 1 -->
+          <div class="internship-card">
+            <h3>Frontend Developer Intern</h3>
+            <div class="internship-company">
+              <i class="fas fa-building"></i> TechCorp Solutions
+            </div>
+            <div class="internship-meta">
+              <span class="meta-badge"><i class="fas fa-star"></i> Started 2 months ago</span>
+              <span class="meta-badge"><i class="fas fa-clock"></i> 4 months remaining</span>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div style="margin: 1.5rem 0;">
+              <div style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.5rem;">Progress: 50%</div>
+              <div style="width: 100%; height: 8px; background: var(--border-light); border-radius: 4px; overflow: hidden;">
+                <div style="width: 50%; height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary));"></div>
+              </div>
+            </div>
+            
+            <div class="internship-footer">
+              <button class="btn btn-secondary" style="margin: 0; flex: 1;">View Details</button>
+              <button class="btn btn-outline" style="margin: 0; flex: 1; border-color: var(--primary); color: var(--primary);">Track Skills</button>
+            </div>
+          </div>
+
+          <!-- Active Internship 2 -->
+          <div class="internship-card">
+            <h3>UI/UX Designer Intern</h3>
+            <div class="internship-company">
+              <i class="fas fa-building"></i> DesignHub Studios
+            </div>
+            <div class="internship-meta">
+              <span class="meta-badge"><i class="fas fa-star"></i> Started 1 month ago</span>
+              <span class="meta-badge"><i class="fas fa-clock"></i> 5 months remaining</span>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div style="margin: 1.5rem 0;">
+              <div style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.5rem;">Progress: 20%</div>
+              <div style="width: 100%; height: 8px; background: var(--border-light); border-radius: 4px; overflow: hidden;">
+                <div style="width: 20%; height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary));"></div>
+              </div>
+            </div>
+            
+            <div class="internship-footer">
+              <button class="btn btn-secondary" style="margin: 0; flex: 1;">View Details</button>
+              <button class="btn btn-outline" style="margin: 0; flex: 1; border-color: var(--primary); color: var(--primary);">Track Skills</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Skills Overview -->
+      <section style="margin-top: 4rem;" data-aos="fade-up" data-aos-delay="100">
+        <h2 style="margin-bottom: 2rem;">Skills Gained</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+          
+          <!-- Skill Badge 1 -->
+          <div style="padding: 1.5rem; background: var(--primary-light); border-radius: var(--radius-lg); text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">⚛️</div>
+            <h4 style="margin-bottom: 0.25rem;">React.js</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--primary);">Advanced</p>
+          </div>
+
+          <!-- Skill Badge 2 -->
+          <div style="padding: 1.5rem; background: rgba(139, 92, 246, 0.1); border-radius: var(--radius-lg); text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎨</div>
+            <h4 style="margin-bottom: 0.25rem;">Figma</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--secondary);">Intermediate</p>
+          </div>
+
+          <!-- Skill Badge 3 -->
+          <div style="padding: 1.5rem; background: rgba(59, 130, 246, 0.1); border-radius: var(--radius-lg); text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎯</div>
+            <h4 style="margin-bottom: 0.25rem;">UX Design</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--accent);">Beginner</p>
+          </div>
+
+          <!-- Skill Badge 4 -->
+          <div style="padding: 1.5rem; background: rgba(16, 185, 129, 0.1); border-radius: var(--radius-lg); text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📊</div>
+            <h4 style="margin-bottom: 0.25rem;">Data Viz</h4>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--success);">Beginner</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Completed Internships -->
+      <section style="margin-top: 4rem; margin-bottom: 3rem;" data-aos="fade-up" data-aos-delay="200">
+        <h2 style="margin-bottom: 2rem;">Completed Internships</h2>
+        
+        <div class="internship-card">
+          <div style="display: flex; justify-content: space-between; align-items: start; gap: 1rem;">
+            <div style="flex: 1;">
+              <h3>Data Analyst Intern</h3>
+              <div class="internship-company">
+                <i class="fas fa-building"></i> DataDriven Co.
+              </div>
+              <div class="internship-meta" style="margin: 1rem 0;">
+                <span class="meta-badge"><i class="fas fa-calendar"></i> 3 Months</span>
+                <span class="meta-badge" style="background: rgba(16, 185, 129, 0.1); color: var(--success);"><i class="fas fa-check"></i> Completed</span>
+              </div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏆</div>
+              <p style="margin: 0; color: var(--success); font-weight: 600;">Certificate Earned</p>
+            </div>
+          </div>
+          
+          <div class="internship-footer">
+            <a href="certificate.html" class="btn btn-primary" style="margin: 0; flex: 1;">View Certificate</a>
+            <button class="btn btn-secondary" style="margin: 0; flex: 1;">Download PDF</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Bootstrap 5 JS -->  
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <!-- Main JS -->
+  <script src="main.js"></script>
+
+</body>
+</html>

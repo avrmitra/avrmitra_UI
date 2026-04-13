@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Certificate - InternHub</title>
+  
+  <!-- Bootstrap 5 -->  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- NAVBAR -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-logo">
+        <div class="navbar-logo-icon">🎓</div>
+        InternHub
+      </a>
+      
+      <ul class="navbar-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="internships.html">Internships</a></li>
+        <li><a href="verify.html">Verify</a></li>
+      </ul>
+      
+      <div class="navbar-actions">
+        <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+        <a href="login.html" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+      
+      <button class="navbar-toggler">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- VERIFICATION SECTION -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  
+  <section style="background: linear-gradient(135deg, #F9FAFB 0%, #F3F4F6 100%); padding: 4rem 1rem; margin-top: 70px; min-height: 100vh; display: flex; align-items: center;">
+    
+    <div class="verify-container">
+      
+      <div class="verify-card" data-aos="zoom-in">
+        
+        <!-- Header -->
+        <div class="verify-header">
+          <h1>Verify Certificate</h1>
+          <p>Authenticate an InternHub certificate using its ID or QR code</p>
+        </div>
+
+        <!-- Input Group -->
+        <div class="verify-input-group">
+          <input 
+            type="text" 
+            id="certId" 
+            placeholder="Enter Certificate ID (e.g., CERT-2024-001847)"
+            onkeypress="if(event.key === 'Enter') verifyCertificate();"
+          >
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="verify-buttons">
+          <button class="btn btn-primary" onclick="verifyCertificate()">
+            <i class="fas fa-search"></i> Search Certificate
+          </button>
+          <button class="btn btn-secondary">
+            <i class="fas fa-camera"></i> Scan QR Code
+          </button>
+        </div>
+
+        <!-- Divider -->
+        <div class="verify-divider">OR</div>
+
+        <!-- Quick Verification Example -->
+        <div style="padding: 1.5rem; background: var(--bg-light); border-radius: var(--radius-lg); text-align: center; margin-top: 1.5rem;">
+          <p style="margin-bottom: 1rem; color: var(--text-muted);">Try this certificate ID for demo:</p>
+          <div style="display: flex; gap: 0.5rem; align-items: center; justify-content: center; flex-wrap: wrap;">
+            <code style="background: var(--white); padding: 0.5rem 1rem; border-radius: var(--radius-md); font-family: monospace; font-weight: 600;">CERT-2024-001847</code>
+            <button class="btn btn-sm btn-outline" onclick="document.getElementById('certId').value = 'CERT-2024-001847'; verifyCertificate();">
+              Try It
+            </button>
+          </div>
+        </div>
+
+        <!-- Result Placeholder -->
+        <div class="verify-result"></div>
+
+      </div>
+
+      <!-- How It Works -->
+      <div style="margin-top: 3rem; padding: 2rem; background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border-light);" data-aos="fade-up">
+        <h3 style="margin-bottom: 1.5rem;">How to Verify a Certificate</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+          
+          <div>
+            <div style="width: 50px; height: 50px; background: var(--primary-light); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 1rem;">
+              🔍
+            </div>
+            <h4>Find the Certificate ID</h4>
+            <p style="color: var(--text-muted); margin-bottom: 0;">Look for the unique Certificate ID on the certificate or in the recipient's email confirmation.</p>
+          </div>
+
+          <div>
+            <div style="width: 50px; height: 50px; background: rgba(139, 92, 246, 0.1); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 1rem;">
+              📝
+            </div>
+            <h4>Enter the ID</h4>
+            <p style="color: var(--text-muted); margin-bottom: 0;">Paste the Certificate ID in the search field above and click "Search Certificate".</p>
+          </div>
+
+          <div>
+            <div style="width: 50px; height: 50px; background: rgba(59, 130, 246, 0.1); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 1rem;">
+              ✅
+            </div>
+            <h4>Get Verification</h4>
+            <p style="color: var(--text-muted); margin-bottom: 0;">Instantly receive verification status. Confirmed = authentic InternHub certificate.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Trust & Security -->
+      <div style="margin-top: 2rem; padding: 2rem; background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05)); border-radius: var(--radius-lg); border: 1px solid rgba(16, 185, 129, 0.2); text-align: center;" data-aos="fade-up" data-aos-delay="100">
+        <h3 style="margin-bottom: 1rem;">Trust & Security</h3>
+        <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Every InternHub certificate is verified using blockchain technology and digital signatures. This ensures authenticity and prevents forgery.</p>
+        <div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+          <div style="text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔐</div>
+            <p style="margin: 0; font-weight: 600;">Blockchain Verified</p>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📋</div>
+            <p style="margin: 0; font-weight: 600;">Legally Valid</p>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌍</div>
+            <p style="margin: 0; font-weight: 600;">Globally Recognized</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div style="margin-top: 3rem; padding: 2rem; background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border-light);" data-aos="fade-up" data-aos-delay="200">
+        <h3 style="margin-bottom: 1.5rem;">Frequently Asked Questions</h3>
+        
+        <div style="display: grid; gap: 1.5rem;">
+          
+          <div style="border-bottom: 1px solid var(--border-light); padding-bottom: 1.5rem;">
+            <h4 style="margin-bottom: 0.5rem;">How long are certificates valid?</h4>
+            <p style="margin: 0; color: var(--text-muted);">InternHub certificates are valid indefinitely. They represent your completed internship experience and skill achievement, which don't expire.</p>
+          </div>
+
+          <div style="border-bottom: 1px solid var(--border-light); padding-bottom: 1.5rem;">
+            <h4 style="margin-bottom: 0.5rem;">Can I download my certificate?</h4>
+            <p style="margin: 0; color: var(--text-muted);">Yes! You can download your certificate as a PDF from your dashboard. It includes all relevant information and can be printed or shared electronically.</p>
+          </div>
+
+          <div style="border-bottom: 1px solid var(--border-light); padding-bottom: 1.5rem;">
+            <h4 style="margin-bottom: 0.5rem;">How do I share my certificate?</h4>
+            <p style="margin: 0; color: var(--text-muted);">You can share your certificate via LinkedIn, email, or by sharing the certificate link. The verification page lets anyone instantly confirm its authenticity.</p>
+          </div>
+
+          <div>
+            <h4 style="margin-bottom: 0.5rem;">What if my certificate can't be verified?</h4>
+            <p style="margin: 0; color: var(--text-muted);">If a certificate shows as invalid, it may be a typo or the certificate ID doesn't exist. Contact our support team at hello@internhub.com for assistance.</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- FOOTER -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>InternHub</h3>
+          <p style="margin-bottom: 1rem;">Building futures through verified internship experiences. Your career starts here.</p>
+          <div class="footer-social">
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="internships.html">Browse Internships</a></li>
+            <li><a href="verify.html">Verify Certificate</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>For Students</h3>
+          <ul>
+            <li><a href="#">How It Works</a></li>
+            <li><a href="internships.html">Apply for Internship</a></li>
+            <li><a href="#">Get Certificate</a></li>
+            <li><a href="#">Career Resources</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="mailto:hello@internhub.com">hello@internhub.com</a></li>
+            <li><a href="tel:+918800000000">+91 880-000-0000</a></li>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Report Issue</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 InternHub. All rights reserved.</p>
+        <div style="display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center;">
+          <a href="#" style="color: #D1D5DB; text-decoration: none;">Privacy Policy</a>
+          <a href="#" style="color: #D1D5DB; text-decoration: none;">Terms of Service</a>
+          <a href="#" style="color: #D1D5DB; text-decoration: none;">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->  
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <!-- Main JS -->
+  <script src="main.js"></script>
+
+</body>
+</html>

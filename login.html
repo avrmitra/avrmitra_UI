@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Sign Up - InternHub</title>
+  
+  <!-- Bootstrap 5 -->  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- AUTH CONTAINER -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  
+  <div class="auth-container">
+    
+    <!-- LEFT SIDE - ILLUSTRATION -->
+    <div class="auth-illustration" data-aos="slide-right">
+      <div class="auth-illustration-content">
+        <div class="auth-illustration-icon">🚀</div>
+        <h2>Build Your Career</h2>
+        <p style="font-size: 1.125rem; margin-bottom: 2rem;">Join thousands of students who have launched their careers with verified internships from top companies.</p>
+        
+        <div style="display: grid; gap: 1.5rem; margin-top: 2rem;">
+          <div style="text-align: left; display: flex; gap: 1rem; align-items: flex-start;">
+            <div style="font-size: 1.5rem;">✨</div>
+            <div>
+              <p style="margin: 0; font-weight: 600;">Real Internships</p>
+              <p style="margin: 0; font-size: 0.875rem; opacity: 0.9;">Work on real projects, gain real experience</p>
+            </div>
+          </div>
+          
+          <div style="text-align: left; display: flex; gap: 1rem; align-items: flex-start;">
+            <div style="font-size: 1.5rem;">🏆</div>
+            <div>
+              <p style="margin: 0; font-weight: 600;">Verified Certificates</p>
+              <p style="margin: 0; font-size: 0.875rem; opacity: 0.9;">Blockchain-backed credentials</p>
+            </div>
+          </div>
+          
+          <div style="text-align: left; display: flex; gap: 1rem; align-items: flex-start;">
+            <div style="font-size: 1.5rem;">🌟</div>
+            <div>
+              <p style="margin: 0; font-weight: 600;">Career Growth</p>
+              <p style="margin: 0; font-size: 0.875rem; opacity: 0.9;">Get hired by partner companies</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE - FORM -->
+    <div class="auth-form" data-aos="slide-left">
+      <div class="auth-form-content">
+        
+        <div class="auth-form-header">
+          <h1>Welcome Back</h1>
+          <p>Sign in to your account to continue</p>
+        </div>
+
+        <!-- Social Login -->
+        <div class="social-login">
+          <button class="social-btn">
+            <i class="fab fa-google" style="font-size: 1.125rem;"></i>
+          </button>
+          <button class="social-btn">
+            <i class="fab fa-github" style="font-size: 1.125rem;"></i>
+          </button>
+        </div>
+
+        <!-- Divider -->
+        <div class="auth-form-divider">OR</div>
+
+        <!-- Login Form -->
+        <form id="authForm">
+          
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input 
+              type="email" 
+              id="email" 
+              class="form-control" 
+              placeholder="you@example.com" 
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input 
+              type="password" 
+              id="password" 
+              class="form-control" 
+              placeholder="••••••••" 
+              required
+            >
+          </div>
+
+          <div class="form-group" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <label style="margin-bottom: 0; display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+              <input type="checkbox" style="cursor: pointer;">
+              <span>Remember me</span>
+            </label>
+            <a href="#" style="font-size: 0.875rem;">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" style="margin-bottom: 1rem;">
+            Sign In
+          </button>
+
+        </form>
+
+        <!-- Toggle Auth Form -->
+        <div class="auth-form-toggle">
+          Don't have an account? <a href="#" onclick="toggleAuthForm(); return false;">Sign Up</a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bootstrap 5 JS -->  
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <!-- Main JS -->
+  <script src="main.js"></script>
+
+  <!-- Form Submission Handler -->
+  <script>
+    document.getElementById('authForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      
+      if (email && password) {
+        alert('Login successful! Redirecting to dashboard...');
+        window.location.href = 'dashboard.html';
+      }
+    });
+  </script>
+
+</body>
+</html>

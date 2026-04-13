@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Certificate - InternHub</title>
+  
+  <!-- Bootstrap 5 -->  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- NAVBAR -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-logo">
+        <div class="navbar-logo-icon">🎓</div>
+        InternHub
+      </a>
+      
+      <ul class="navbar-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="internships.html">Internships</a></li>
+        <li><a href="verify.html">Verify</a></li>
+      </ul>
+      
+      <div class="navbar-actions">
+        <a href="dashboard.html" class="btn btn-secondary btn-sm">Dashboard</a>
+        <a href="login.html" class="btn btn-outline btn-sm" onclick="alert('Logged out!'); return false;">Logout</a>
+      </div>
+      
+      <button class="navbar-toggler">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- CERTIFICATE SECTION -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  
+  <section style="background: linear-gradient(135deg, #F9FAFB 0%, #F3F4F6 100%); padding: 4rem 1rem; margin-top: 70px; min-height: 100vh; display: flex; align-items: center;">
+    
+    <div class="certificate-container">
+      
+      <!-- Certificate Wrapper -->
+      <div class="certificate-wrapper" data-aos="zoom-in">
+        
+        <!-- Certificate Header -->
+        <div class="certificate-header">
+          <div class="certificate-logo">🎓 InternHub</div>
+          <div class="certificate-title">Certificate of Completion</div>
+          <p style="color: var(--text-muted); margin: 0;">This certificate recognizes the successful completion of an internship program</p>
+        </div>
+
+        <!-- Certificate Content -->
+        <div class="certificate-content">
+          <p>This is proudly presented to</p>
+          <div style="font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--text-dark); margin: 1rem 0;">
+            Shreya Kapoor
+          </div>
+          <p>for successfully completing an internship program in</p>
+          <div style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--primary); margin: 1rem 0;">
+            Data Analysis
+          </div>
+          <p>at <strong>DataDriven Co.</strong></p>
+        </div>
+
+        <!-- Certificate Details -->
+        <div class="certificate-field">
+          <div class="certificate-item">
+            <div class="certificate-label">Start Date</div>
+            <div class="certificate-value">January 15, 2024</div>
+          </div>
+          <div class="certificate-item">
+            <div class="certificate-label">Completion Date</div>
+            <div class="certificate-value">April 15, 2024</div>
+          </div>
+        </div>
+
+        <div class="certificate-field">
+          <div class="certificate-item">
+            <div class="certificate-label">Duration</div>
+            <div class="certificate-value">3 Months</div>
+          </div>
+          <div class="certificate-item">
+            <div class="certificate-label">Certificate ID</div>
+            <div class="certificate-value">CERT-2024-001847</div>
+          </div>
+        </div>
+
+        <!-- QR Code -->
+        <div class="certificate-qr">
+          <div class="certificate-qr-code">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <rect width="100" height="100" fill="white"/>
+              <rect x="10" y="10" width="30" height="30" fill="black"/>
+              <rect x="60" y="10" width="30" height="30" fill="black"/>
+              <rect x="10" y="60" width="30" height="30" fill="black"/>
+              <rect x="20" y="20" width="10" height="10" fill="white"/>
+              <rect x="70" y="20" width="10" height="10" fill="white"/>
+              <rect x="20" y="70" width="10" height="10" fill="white"/>
+              <circle cx="50" cy="50" r="15" fill="none" stroke="black" stroke-width="2"/>
+              <rect x="45" y="45" width="10" height="10" fill="black"/>
+              <circle cx="75" cy="75" r="5" fill="black"/>
+            </svg>
+          </div>
+        </div>
+
+        <p style="text-align: center; font-size: 0.875rem; color: var(--text-light); margin: 1rem 0;">
+          Scan to verify certificate authenticity
+        </p>
+
+        <!-- Signatures -->
+        <div class="certificate-footer">
+          <div class="certificate-signature">
+            <div class="certificate-signature-line"></div>
+            <p>Project Manager</p>
+            <p style="font-size: 0.875rem; color: var(--text-light); margin: 0;">DataDriven Co.</p>
+          </div>
+          <div class="certificate-signature">
+            <div class="certificate-signature-line"></div>
+            <p>Certification Officer</p>
+            <p style="font-size: 0.875rem; color: var(--text-light); margin: 0;">InternHub</p>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="certificate-actions">
+          <button class="btn btn-primary" onclick="downloadCertificate()">
+            <i class="fas fa-download"></i> Download PDF
+          </button>
+          <button class="btn btn-secondary" onclick="shareCertificate()">
+            <i class="fas fa-share-alt"></i> Share
+          </button>
+          <button class="btn btn-outline" onclick="copyToClipboard('CERT-2024-001847')">
+            <i class="fas fa-copy"></i> Copy ID
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Additional Information -->
+      <div style="margin-top: 3rem; padding: 2rem; background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--border-light);" data-aos="fade-up">
+        <h3 style="margin-bottom: 1rem;">Certificate Information</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+          <div>
+            <h4 style="font-size: 0.875rem; color: var(--text-light); text-transform: uppercase; margin-bottom: 0.5rem;">Verification Status</h4>
+            <p style="margin: 0; color: var(--success); font-weight: 600;">
+              <i class="fas fa-check-circle"></i> Verified & Authentic
+            </p>
+          </div>
+          <div>
+            <h4 style="font-size: 0.875rem; color: var(--text-light); text-transform: uppercase; margin-bottom: 0.5rem;">Certificate ID</h4>
+            <p style="margin: 0; font-weight: 600;">CERT-2024-001847</p>
+          </div>
+          <div>
+            <h4 style="font-size: 0.875rem; color: var(--text-light); text-transform: uppercase; margin-bottom: 0.5rem;">Issued By</h4>
+            <p style="margin: 0; font-weight: 600;">InternHub & DataDriven Co.</p>
+          </div>
+          <div>
+            <h4 style="font-size: 0.875rem; color: var(--text-light); text-transform: uppercase; margin-bottom: 0.5rem;">Issue Date</h4>
+            <p style="margin: 0; font-weight: 600;">April 15, 2024</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Share to LinkedIn CTA -->
+      <div style="margin-top: 2rem; padding: 2rem; background: linear-gradient(135deg, rgba(0, 119, 181, 0.1), rgba(59, 130, 246, 0.1)); border-radius: var(--radius-lg); border: 1px solid rgba(59, 130, 246, 0.2); text-align: center;" data-aos="fade-up" data-aos-delay="100">
+        <h3 style="margin-bottom: 1rem;">Share Your Achievement</h3>
+        <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Let your network know about your internship achievement. Add this certificate to your LinkedIn profile and resume.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <button class="btn btn-primary" style="background: #0077B5;">
+            <i class="fab fa-linkedin"></i> Share on LinkedIn
+          </button>
+          <button class="btn btn-secondary" onclick="copyToClipboard('Check out my verified internship certificate from InternHub! 🏆')">
+            <i class="fas fa-share-alt"></i> Share Text
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Bootstrap 5 JS -->  
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <!-- Main JS -->
+  <script src="main.js"></script>
+
+</body>
+</html>
